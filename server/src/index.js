@@ -1,0 +1,33 @@
+import express from "express";
+import dotenv from "dotenv";
+import pool from "./config/db.js";
+
+dotenv.config();
+
+const app = express();
+
+app.use(express.json());
+
+app.get("/", (req, res) => {
+    res.send("Sweety API is running");
+});
+
+const PORT = process.env.PORT || 4000;
+
+const startServer = async () => {
+    try {
+        await pool.query("SELECT 1");
+
+        console.log("PostgreSQL connected successfully");
+
+        app.listen(PORT, () => {
+            console.log(`Server running on port ${PORT}`);
+        });
+
+    } catch (error) {
+        console.error("Database connection failed:", error.message);
+        process.exit(1);
+    }
+};
+
+startServer();
