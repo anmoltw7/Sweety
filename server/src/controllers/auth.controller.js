@@ -160,3 +160,22 @@ export const login = async (req, res) => {
         });
     }
 };
+
+export const getMe = (req, res) => {
+    return res.status(200).json({
+        user: req.user
+    });
+};
+
+export const logout = (req, res) => {
+    res.clearCookie("jwt", {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "strict",
+        path: "/"
+    });
+
+    return res.status(200).json({
+        message: "Logout successful"
+    });
+};
