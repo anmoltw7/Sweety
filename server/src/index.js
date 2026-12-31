@@ -3,6 +3,8 @@ import dotenv from "dotenv";
 import pool from "./config/db.js";
 import authRoutes from "./routes/auth.routes.js";
 import cookieParser from "cookie-parser";
+import readingRoutes from "./routes/reading.routes.js";
+
 
 dotenv.config();
 
@@ -13,9 +15,12 @@ app.use(cookieParser());
 
 app.use("/api/auth", authRoutes);
 
+app.use("/api/readings", readingRoutes);
+
 app.get("/", (req, res) => {
     res.send("Sweety API is running");
 });
+
 
 const PORT = process.env.PORT || 4000;
 
